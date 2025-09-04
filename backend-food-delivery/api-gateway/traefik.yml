@@ -1,0 +1,13 @@
+# Traefik configuration file
+http:
+  routers:
+    user-service:
+      rule: "PathPrefix(`/users`)"
+      service: user-service
+      entryPoints:
+        - web
+  services:
+    user-service:
+      loadBalancer:
+        servers:
+          - url: "http://user-service:8000"

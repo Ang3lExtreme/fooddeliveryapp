@@ -1,0 +1,12 @@
+# Kong configuration file
+_format_version: "1.1"
+services:
+  user-service:
+    url: http://0.0.0.0:8000
+    routes:
+      user-route:
+        paths:
+          - /users
+        methods:
+          - GET
+          - POST
